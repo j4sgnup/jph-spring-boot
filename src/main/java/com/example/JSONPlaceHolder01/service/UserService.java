@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
@@ -44,7 +45,12 @@ public class UserService {
                 .body(Post[].class);
     }
 
+    @Cacheable("getPostsWithCommentCountByUserId")
     public List<PostWithCommentCount> getPostsWithCommentCountByUserId(int userId) {
+        System.out.println("---------------------------------------------------------");
+        System.out.println("Service method called: getPostsWithCommentCountByUserId");
+        System.out.println("---------------------------------------------------------");
+
         //fetch all posts for a specific user
         Post[] posts = this.restClient.get()
                 .uri("/posts?userId={id}", userId)
@@ -88,7 +94,11 @@ public class UserService {
         return pwcc;
     }
 
+    @Cacheable("getUsersWithPostCount")
     public List<UserWithPostCount> getUsersWithPostCount(){
+        System.out.println("---------------------------------------------------------");
+        System.out.println("Service method called: getUsersWithPostCount");
+        System.out.println("---------------------------------------------------------");
         // fetch all users
         User[] users = this.getAllUsers();
         
